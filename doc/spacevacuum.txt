@@ -1,0 +1,44 @@
+*spacevacuum.txt*  Remove trailing whitespace
+
+==============================================================================
+COMMANDS                                                         *spacevacuum*
+
+                                                                *:SpaceVacuum*
+:[range]SpaceVacuum     Remove trailing whitespace. Without a range the whole
+                        file is cleaned.
+
+                                                          *:SpaceVacuumToggle*
+:SpaceVacuumToggle      Turn cleaning on save on or off for every buffer.
+:SpaceVacuumToggle!     Turn cleaning on save on or off for this buffer only.
+
+                                                          *:SpaceVacuumStatus*
+:SpaceVacuumStatus      Show whether cleaning on save is on, and why the
+                        current buffer is skipped if it is.
+
+No keys are mapped by default. Examples: >
+    nmap <leader>w  <Plug>(SpaceVacuum)
+    xmap <leader>w  <Plug>(SpaceVacuum)
+    nmap <leader>tw <Plug>(SpaceVacuumToggle)
+<
+==============================================================================
+OPTIONS                                                  *spacevacuum-options*
+
+Every option can also be set per buffer with the b: prefix.
+
+                                                       *g:spacevacuum_on_save*
+Clean the whole file before every write. Default: 0
+
+                                             *g:spacevacuum_exclude_filetypes*
+Filetypes never cleaned on save. Trailing spaces are meaningful in them:
+two spaces end a line in Markdown, and diff context lines may be a single
+space. :SpaceVacuum still works on them.
+Default: ['markdown', 'diff', 'mail']
+
+                                                 *g:spacevacuum_exclude_paths*
+File globs never cleaned on save, such as vendor code you do not want to
+change. Default: []
+
+                                                *g:spacevacuum_trim_end_lines*
+Also remove empty lines at the end of the file. Default: 0
+
+ vim:tw=78:ts=8:ft=help:norl:
